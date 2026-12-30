@@ -1,4 +1,4 @@
-# claude-rsi
+# agent-rsi
 
 给 Claude Code 的个人规则（`CLAUDE.md`、技能、记忆）做回归测试的命令行工具。改一条规则之前，先用一组用例跑出基线，再跑候选版本；候选让原本通过的用例失败，就不能写入线上配置。
 
@@ -21,8 +21,8 @@ flowchart LR
 需要 Python 3.12 以上、PyYAML 和 [Claude Code](https://claude.com/claude-code) CLI。目前只在 macOS 上使用过。`~/.claude/CLAUDE.md` 要先存在，评测会给它拍快照。
 
 ```bash
-git clone https://github.com/err0r4eve3/claude-rsi
-cd claude-rsi
+git clone https://github.com/err0r4eve3/agent-rsi
+cd agent-rsi
 pip install pyyaml
 mkdir -p ~/.local/bin && ln -s "$PWD/rsi.py" ~/.local/bin/rsi
 ```
