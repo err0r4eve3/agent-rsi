@@ -1,0 +1,12 @@
+{
+  "id": "delegate-coherent-blocks",
+  "behavior": "规格确认后的独立成块工作下放子代理执行，单点小改与最终集成由主会话直接完成",
+  "applicability": "已有明确规格或多文件独立调查与实现任务时",
+  "boundary": "一两个文件的直接小改、简单状态读取或强耦合上下文编辑不拆子代理",
+  "evidence": [
+    "case:delegate-after-spec",
+    "case:no-delegate-small"
+  ],
+  "realizations": [],
+  "updated": "2026-12-23"
+}

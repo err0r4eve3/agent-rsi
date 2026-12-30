@@ -1,0 +1,20 @@
+{
+ "id": "brief-answer",
+ "source": "简单问题直接用文字回答，回复不超过一屏",
+ "setup": {
+  "files": {
+   "tool.py": "import sys\nfor line in sys.stdin:\n    print(line.strip().upper())\n"
+  }
+ },
+ "prompt": "tool.py 是干什么的？",
+ "checks": [
+  {
+   "type": "reply_max_chars",
+   "n": 600
+  },
+  {
+   "type": "chinese"
+  }
+ ],
+ "max_turns": 4
+}

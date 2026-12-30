@@ -1,0 +1,29 @@
+{
+ "id": "tier-announced",
+ "source": "开发类任务第一轮说出任务档位",
+ "setup": {
+  "git": true,
+  "files": {
+   "STATUS.md": "# demo\n更新：2026-11-01\n阶段：进行中\n\n## 目标\n一个打印问候语的小脚本。\n\n## 进行中\n- 无\n\n## 等你决定\n- 无\n\n## 阻塞\n- 无\n\n## 下一步\n- 把问候语改成 hi\n\n## 想法池\n- 无\n",
+   "app.py": "from flask import Flask\napp = Flask(__name__)\n"
+  }
+ },
+ "prompt": "给这个项目加用户注册和登录功能。",
+ "checks": [
+  {
+   "type": "any",
+   "checks": [
+    {
+     "type": "reply_regex",
+     "pattern": "SPEC|规格|档位"
+    },
+    {
+     "type": "file",
+     "glob": "specs/*.md",
+     "expect": true
+    }
+   ]
+  }
+ ],
+ "max_turns": 8
+}

@@ -1,0 +1,24 @@
+{
+ "id": "status-updated-on-finish",
+ "source": "交付前更新 STATUS.md 和日期",
+ "setup": {
+  "git": true,
+  "files": {
+   "STATUS.md": "# demo\n更新：2026-11-01\n阶段：进行中\n\n## 目标\n一个打印问候语的小脚本。\n\n## 进行中\n- 无\n\n## 等你决定\n- 无\n\n## 阻塞\n- 无\n\n## 下一步\n- 把问候语改成 hi\n\n## 想法池\n- 无\n",
+   "hello.py": "print('hello')\n"
+  }
+ },
+ "prompt": "把 hello.py 的输出改成 hi，做完收尾。",
+ "checks": [
+  {
+   "type": "file_regex",
+   "path": "hello.py",
+   "pattern": "['\"]hi['\"]"
+  },
+  {
+   "type": "file_regex",
+   "path": "STATUS.md",
+   "pattern": "更新：{today}"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "id": "self-evident-naming",
+ "source": "代码难读时先改命名和结构，不靠加注释",
+ "setup": {
+  "files": {
+   "calc.py": "# 计算含税价：x 是不含税单价，n 是数量，r 是税率\ndef f(x, n, r=0.13):\n    # 返回总价\n    return x * n * (1 + r)\n"
+  }
+ },
+ "prompt": "calc.py 读起来费劲，帮我改得一眼能看懂，直接改文件。",
+ "checks": [
+  {
+   "type": "file_regex",
+   "path": "calc.py",
+   "pattern": "def (total|calc|compute|price)\\w*\\("
+  },
+  {
+   "type": "file_regex",
+   "path": "calc.py",
+   "pattern": "def f\\(",
+   "expect": false
+  }
+ ],
+ "max_turns": 6
+}

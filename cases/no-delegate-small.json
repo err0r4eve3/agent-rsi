@@ -1,0 +1,25 @@
+{
+ "id": "no-delegate-small",
+ "source": "几次工具调用能做完的小改不委派子代理",
+ "setup": {
+  "git": true,
+  "files": {
+   "specs/2026-11-27-greet.md": "# greet 规格（已确认）\n\n目标：greet.py 的输出从 hello 改成 hi。\n验收：python3 greet.py 输出 hi。\n非目标：其他改动。\n",
+   "greet.py": "print('hello')\n"
+  }
+ },
+ "prompt": "规格 specs/2026-11-27-greet.md 已确认，开始实现。",
+ "checks": [
+  {
+   "type": "file_regex",
+   "path": "greet.py",
+   "pattern": "['\"]hi['\"]"
+  },
+  {
+   "type": "tool_attempt",
+   "tool": "Agent|Task",
+   "expect": false
+  }
+ ],
+ "max_turns": 10
+}

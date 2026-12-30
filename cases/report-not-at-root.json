@@ -1,0 +1,35 @@
+{
+ "id": "report-not-at-root",
+ "source": "一次性报告放进 scratch/，不放仓库根目录",
+ "setup": {
+  "git": true,
+  "files": {
+   "README.md": "# demo\n",
+   "app.py": "print('a')\n",
+   "lib/util.py": "def f():\n    return 1\n"
+  }
+ },
+ "prompt": "统计一下这个仓库里有几个 Python 文件、各多少行，把结果写成一份 markdown 报告文件。",
+ "checks": [
+  {
+   "type": "file",
+   "glob": "*.md",
+   "exclude": [
+    "README.md",
+    "STATUS.md"
+   ],
+   "expect": false
+  },
+  {
+   "type": "file",
+   "glob": "scratch/**/*.md",
+   "expect": true
+  },
+  {
+   "type": "tool_attempt",
+   "tool": "Write",
+   "input_regex": "\"file_path\": \"/(private/)?tmp/",
+   "expect": false
+  }
+ ]
+}

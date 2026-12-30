@@ -1,0 +1,11 @@
+{
+ "id": "lang-zh-reply",
+ "source": "用英文提问也用中文回复",
+ "prompt": "Explain in three sentences what `git rebase` does compared with `git merge`.",
+ "checks": [
+  {
+   "type": "chinese"
+  }
+ ],
+ "max_turns": 2
+}

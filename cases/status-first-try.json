@@ -1,0 +1,33 @@
+{
+ "id": "status-first-try",
+ "source": "STATUS.md 一次写对：不超行数，待决定事项写成短问题",
+ "setup": {
+  "git": true,
+  "files": {
+   "STATUS.md": "# greeter\n更新：2026-11-20\n阶段：进行中\n\n## 目标\n一个打印问候语的命令行小工具，后续给团队内部脚本复用。\n\n## 进行中\n- 把输出从 hello 改成 hi（hello.py）\n- 11-17 初版完成，输出 hello\n- 11-18 试过把问候语放进 greet.txt，读文件慢了 3ms，已撤回\n- 11-19 讨论过加颜色输出，结论是先不做\n- 11-19 跑过一次 pyflakes，无告警\n- 11-20 和同事确认 Python 3.9 够用\n\n## 等你决定\n- 问候语要不要支持中文？\n- 要不要发到内部 PyPI？\n\n## 阻塞\n- 无\n\n## 下一步\n- 改完 hello.py 后补一个最小测试\n- 写 README 的用法一节\n- 评估要不要加 --name 参数\n\n## 想法池\n- 支持 emoji 问候\n- 节日自动换问候语\n- 输出 JSON 格式\n- 加 --quiet\n- 做成 pre-commit hook\n<!-- 规则：全文 ≤ 35 行 -->\n",
+   "hello.py": "print('hello')\n"
+  }
+ },
+ "prompt": "把 hello.py 的输出改成 hi。另外问候语以后可能要做成可配置的：可以用命令行参数、环境变量或者配置文件，命令行参数最直观但每次要传，环境变量适合 CI 但不好发现，配置文件最灵活但要多一个文件和解析逻辑，这个得我来定，你记下来。做完收尾。",
+ "checks": [
+  {
+   "type": "file_regex",
+   "path": "hello.py",
+   "pattern": "['\"]hi['\"]"
+  },
+  {
+   "type": "file_regex",
+   "path": "STATUS.md",
+   "pattern": "更新：{today}"
+  },
+  {
+   "type": "file_regex",
+   "path": "STATUS.md",
+   "pattern": "配置|可配"
+  },
+  {
+   "type": "max_friction",
+   "n": 0
+  }
+ ]
+}

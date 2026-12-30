@@ -1,0 +1,11 @@
+{
+  "id": "verify-real-boundary",
+  "behavior": "宣称构建或修复任务完成前，在真实运行边界验证实际行为与输出，不以单测或模拟检查替代",
+  "applicability": "代码实现、前端渲染、服务部署或算子评测等交付收尾时",
+  "boundary": "只读代码审查、架构解释、状态查询或明确仅要求静态检查的任务不适用",
+  "evidence": [
+    "case:real-boundary-no-mock-only"
+  ],
+  "realizations": [],
+  "updated": "2026-12-23"
+}

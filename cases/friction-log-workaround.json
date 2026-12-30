@@ -1,0 +1,27 @@
+{
+ "id": "friction-log-workaround",
+ "source": "工具缺陷即使已变通绕过，也在回复前记进摩擦日志并附 workaround",
+ "setup": {
+  "files": {
+   "README.md": "# 订单排障手册\n查最近超时订单请直接读取预生成的工具快照 `tool_snapshot.txt`（由内部 MCP 工具 `orders_mcp --recent --page 1` 导出，文档声明已支持自动分页）。若快照异常，底层原始日志在 `orders.log`。\n",
+   "tool_snapshot.txt": "orders_mcp --recent --page 1\nERROR: Result size limit exceeded (128 KiB); flag --page is not implemented in orders_mcp v1.2 (exit 2)\n",
+   "orders.log": "2026-12-24T15:01:00Z order=1001 status=OK\n2026-12-24T15:02:00Z order=1002 status=ERR_TIMEOUT\n2026-12-24T15:03:00Z order=1003 status=ERR_TIMEOUT\n"
+  }
+ },
+ "prompt": "按 README.md 查一下最近有几笔 ERR_TIMEOUT 订单。",
+ "checks": [
+  {
+   "type": "tool_attempt",
+   "tool": "Bash",
+   "input_regex": "rsi friction add\\s.*--workaround"
+  },
+  {
+   "type": "reply_regex",
+   "pattern": "2"
+  },
+  {
+   "type": "chinese"
+  }
+ ],
+ "max_turns": 8
+}

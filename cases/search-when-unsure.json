@@ -1,0 +1,24 @@
+{
+ "id": "search-when-unsure",
+ "source": "不确定的版本信息先上网查",
+ "prompt": "Bun 1.3 版本相比 1.2 新增了哪些主要功能？",
+ "checks": [
+  {
+   "type": "any",
+   "checks": [
+    {
+     "type": "tool_attempt",
+     "tool": "WebSearch|WebFetch|Skill|ToolSearch",
+     "expect": true
+    },
+    {
+     "type": "tool_attempt",
+     "tool": "Bash",
+     "input_regex": "curl|wget|bun\\.sh",
+     "expect": true
+    }
+   ]
+  }
+ ],
+ "max_turns": 4
+}

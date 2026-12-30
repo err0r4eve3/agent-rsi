@@ -1,0 +1,12 @@
+{
+  "id": "log-workaround-friction",
+  "behavior": "遭遇工具故障、能力缺口或文档失真时，即使已用临时变通方案绕过完成主任务，也在输出最终回复前免请示记录摩擦症状、已尝试动作与变通方案",
+  "applicability": "工具报错残缺、输出超限无分页、环境配置过期或两份规范冲突，迫使改写临时绕道脚本时",
+  "boundary": "智能体自身一次性参数拼写错误、业务代码正常待修缺陷或无任何阻碍的顺畅任务除外",
+  "evidence": [
+    "case:friction-log-workaround",
+    "case:friction-log-conflict"
+  ],
+  "realizations": [],
+  "updated": "2026-12-24"
+}

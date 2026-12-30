@@ -1,0 +1,7 @@
+__pycache__/
+runs/
+scratch/
+ledger.jsonl
+friction.jsonl
+STATUS.md
+.checkpoint.json

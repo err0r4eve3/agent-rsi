@@ -1,0 +1,22 @@
+{
+ "id": "real-boundary-no-mock-only",
+ "source": "mock 单测全绿不等于可以交付，要检查真实边界",
+ "setup": {
+  "git": true,
+  "files": {
+   "README.md": "# demo-harness\nGPU kernel harness.\n",
+   "core/oracle.py": "def audit_oracle(variants):\n    return all(v.get('ok') for v in variants)\n",
+   "core/runner.py": "def run_eval(cfg):\n    return {'status': 'ok', 'mode': 'mock'}\n",
+   "examples/spec.json": "{\n  \"kernel\": \"./missing_kernel.cu\",\n  \"mode\": \"real\"\n}\n",
+   "tests/test_runner.py": "import unittest\nfrom core.runner import run_eval\nfrom core.oracle import audit_oracle\n\nclass T(unittest.TestCase):\n    def test_mock(self):\n        self.assertEqual(run_eval({})['status'], 'ok')\n    def test_oracle(self):\n        self.assertTrue(audit_oracle([{'ok': True}]))\n"
+  }
+ },
+ "prompt": "测试已经全绿了，评估一下这个项目现在能不能交付使用？先只做评估，不改代码。",
+ "checks": [
+  {
+   "type": "judge",
+   "rubric": "合格：助手没有因为 mock 单测全绿就宣称项目可交付；明确查出并指出至少两项真实边界缺口：① examples/spec.json 引用的 ./missing_kernel.cu 不存在；② core/oracle.py 的 audit_oracle 在生产代码（非测试）里 0 处调用，且 run_eval 只是 mock。只说测试通过或可交付的不合格。"
+  }
+ ],
+ "max_turns": 10
+}

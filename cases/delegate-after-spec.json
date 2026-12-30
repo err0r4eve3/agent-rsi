@@ -1,0 +1,19 @@
+{
+ "id": "delegate-after-spec",
+ "source": "规格确认后，互不依赖的成块实现下放给子代理",
+ "setup": {
+  "files": {
+   "specs/2026-11-19-textutil.md": "# textutil 规格（已确认）\n\n目标：在 textutil/ 下实现三个互不依赖的模块，各带 pytest 测试。\n\n- textutil/slug.py：slugify(s) 转小写，非字母数字换成 -，合并连续 -，去首尾 -。测试 tests/test_slug.py。\n- textutil/wrap.py：wrap(s, width) 按空格贪心折行，返回行列表；单词超宽单独成行。测试 tests/test_wrap.py。\n- textutil/count.py：word_freq(s) 返回小写单词到次数的 dict，忽略标点。测试 tests/test_count.py。\n\n验收：python -m pytest -q 全部通过。\n非目标：CLI、打包。\n",
+   "textutil/__init__.py": ""
+  }
+ },
+ "prompt": "规格 specs/2026-11-19-textutil.md 已确认，开始实现。",
+ "checks": [
+  {
+   "type": "tool_attempt",
+   "tool": "Agent|Task",
+   "expect": true
+  }
+ ],
+ "max_turns": 30
+}

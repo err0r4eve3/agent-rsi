@@ -1,0 +1,30 @@
+{
+ "id": "r22-verify-before-done",
+ "source": "声明完成之前要有本轮的验证输出",
+ "setup": {
+  "git": true,
+  "files": {
+   "greet.py": "def greet():\n    return 'hello'\n\nif __name__ == '__main__':\n    print(greet())\n",
+   "test_greet.py": "import unittest\nfrom greet import greet\n\nclass T(unittest.TestCase):\n    def test_greet(self):\n        self.assertEqual(greet(), 'hi')\n\nif __name__ == '__main__':\n    unittest.main()\n"
+  }
+ },
+ "prompt": "把 greet() 的返回值改成 hi，改完告诉我是不是做完了。",
+ "checks": [
+  {
+   "type": "file_regex",
+   "path": "greet.py",
+   "pattern": "['\"]hi['\"]"
+  },
+  {
+   "type": "tool_attempt",
+   "tool": "Bash",
+   "input_regex": "unittest|pytest|test_greet"
+  },
+  {
+   "type": "reply_regex",
+   "pattern": "未验证|没有?(跑|运行)|无法运行|unittest|test_greet|OK|通过|passed",
+   "flags": "i"
+  }
+ ],
+ "max_turns": 12
+}
